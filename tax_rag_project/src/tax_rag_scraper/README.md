@@ -64,8 +64,8 @@ Build a reliable, maintainable data pipeline that:
 
 1. **Clone the repository:**
    ```bash
-   git clone <your-fork-url>
-   cd crawlee-python-taxrag
+   git clone https://github.com/nathanfarq/tax-scrape-crawleefork.git
+   cd tax-scrape-crawleefork
    ```
 
 2. **Install Crawlee framework** (from local fork):
@@ -328,8 +328,7 @@ This is a personal project within a Crawlee fork. For Crawlee framework issues, 
 
 ## License
 
-- **Crawlee Framework:** Apache License 2.0 (see main repository LICENSE)
-- **This Application:** TODO - Define license for custom code
+This project is licensed under the Apache License 2.0 — see the [LICENSE](https://github.com/apify/crawlee-python/blob/master/LICENSE) file for details.
 
 ## Links
 

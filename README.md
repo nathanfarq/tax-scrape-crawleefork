@@ -12,8 +12,8 @@ To install the complete environment including Crawlee and the Tax RAG scraper wi
 
 ```bash
 # Clone the repository
-git clone <your-fork-url>
-cd crawlee-python-taxrag
+git clone https://github.com/nathanfarq/tax-scrape-crawleefork.git
+cd tax-scrape-crawleefork
 
 # Install with tax-rag dependencies (includes beautifulsoup, qdrant, openai, etc.)
 pip install -e ".[tax-rag]"
@@ -34,13 +34,13 @@ cp .env.example .env
 python src/tax_rag_scraper/main.py
 
 # Run the ITA scraper
-python -m tax_rag_scraper.active-crawlers.ita_scraper
+python tax_rag_project/src/tax_rag_scraper/active-crawlers/ita_scraper.py
 
-# Run the CRA scraper (requires configuration)
-python -m tax_rag_scraper.active-crawlers.cra_scraper
+# Run the CRA scraper
+python tax_rag_project/src/tax_rag_scraper/active-crawlers/cra_scraper.py
 
-# Run the DoF scraper (requires configuration)
-python -m tax_rag_scraper.active-crawlers.dof_scraper
+# Run the DoF scraper
+python tax_rag_project/src/tax_rag_scraper/active-crawlers/dof_scraper.py
 
 # Or run tests
 pytest tax_rag_project/tests/
@@ -54,22 +54,22 @@ This project includes multiple specialized scrapers for different crawling sched
 
 - **Base Tax Document Scraper** - Daily lightweight crawl (100 requests, depth 2)
   - Schedule: Daily at 9 AM UTC
-  - Workflow: ![Base Scraper](https://github.com/YOUR_USERNAME/crawlee-python-taxrag/actions/workflows/base-scrape-workflow.yml/badge.svg)
+  - Workflow: ![Base Scraper](https://github.com/nathanfarq/tax-scrape-crawleefork/actions/workflows/base-scrape-workflow.yml/badge.svg)
 
 - **ITA Scraper** - Comprehensive Income Tax Act crawl (2000 requests, depth 5)
   - Schedule: 1st of every month at 2 AM UTC
   - Status: ✅ Configured
-  - Workflow: ![ITA Scraper](https://github.com/YOUR_USERNAME/crawlee-python-taxrag/actions/workflows/ita-scraper.yml/badge.svg)
+  - Workflow: ![ITA Scraper](https://github.com/nathanfarq/tax-scrape-crawleefork/actions/workflows/ita-scraper.yml/badge.svg)
 
-- **CRA Scraper** - CRA forms, guides, and publications (1000 requests, depth 3)
+- **CRA Scraper** - CRA forms, guides, and publications (15000 requests, depth 5)
   - Schedule: 1st of every month at 2 AM UTC
-  - Status: ⚠️ Configuration Pending
-  - Workflow: ![CRA Scraper](https://github.com/YOUR_USERNAME/crawlee-python-taxrag/actions/workflows/cra-scraper.yml/badge.svg)
+  - Status: ✅ Configured
+  - Workflow: ![CRA Scraper](https://github.com/nathanfarq/tax-scrape-crawleefork/actions/workflows/cra-scraper.yml/badge.svg)
 
-- **DoF Scraper** - Department of Finance budgets and draft legislation (1000 requests, depth 3)
+- **DoF Scraper** - Department of Finance budgets and draft legislation (15000 requests, depth 5)
   - Schedule: 1st of every month at 2 AM UTC
-  - Status: ⚠️ Configuration Pending
-  - Workflow: ![DoF Scraper](https://github.com/YOUR_USERNAME/crawlee-python-taxrag/actions/workflows/dof-scraper.yml/badge.svg)
+  - Status: ✅ Configured
+  - Workflow: ![DoF Scraper](https://github.com/nathanfarq/tax-scrape-crawleefork/actions/workflows/dof-scraper.yml/badge.svg)
 
 For complete documentation on available scrapers and how to create new ones, see [docs/SCRAPERS.md](docs/SCRAPERS.md).
 

@@ -1,7 +1,7 @@
 # Canadian Tax Documentation RAG Pipeline
 
-[![Daily Scraper](https://github.com/YOUR_USERNAME/YOUR_REPO/actions/workflows/scrape-daily.yml/badge.svg)](https://github.com/YOUR_USERNAME/YOUR_REPO/actions/workflows/scrape-daily.yml)
-[![Weekly Deep Scraper](https://github.com/YOUR_USERNAME/YOUR_REPO/actions/workflows/scrape-weekly-deep.yml/badge.svg)](https://github.com/YOUR_USERNAME/YOUR_REPO/actions/workflows/scrape-weekly-deep.yml)
+[![Daily Scraper](https://github.com/nathanfarq/tax-scrape-crawleefork/actions/workflows/base-scrape-workflow.yml/badge.svg)](https://github.com/nathanfarq/tax-scrape-crawleefork/actions/workflows/base-scrape-workflow.yml)
+[![Monthly ITA Scraper](https://github.com/nathanfarq/tax-scrape-crawleefork/actions/workflows/ita-scraper.yml/badge.svg)](https://github.com/nathanfarq/tax-scrape-crawleefork/actions/workflows/ita-scraper.yml)
 
 A production-ready web scraping pipeline for collecting Canadian Revenue Agency (CRA) tax documentation to power a Retrieval-Augmented Generation (RAG) chatbot.
 
@@ -69,8 +69,8 @@ Use `pip install -e ".[tax-rag]"` from the repository root to install.
 
 1. **Clone the repository**
    ```bash
-   git clone <your-fork-url>
-   cd crawlee-python-taxrag
+   git clone https://github.com/nathanfarq/tax-scrape-crawleefork.git
+   cd tax-scrape-crawleefork
    ```
 
 2. **Install all dependencies (from repository root)**
@@ -183,8 +183,7 @@ See [CHANGELOG.md](CHANGELOG.md) for project-specific changes.
 
 ## License
 
-This project uses the Crawlee framework (Apache License 2.0).
-Project-specific code: TODO - Define license
+This project is licensed under the Apache License 2.0 — see the [LICENSE](https://github.com/apify/crawlee-python/blob/master/LICENSE) file for details.
 
 ## Architecture
 
@@ -204,31 +203,28 @@ This project uses a **cloud-first architecture** with:
 
 The project includes GitHub Actions workflows for automated scraping:
 
-### Daily Lightweight Crawl
+### Daily Base Crawl
 - **Schedule:** Every day at 9:00 AM UTC (4:00 AM EST)
 - **Configuration:** 100 requests max, depth 2, 3 concurrent workers
 - **Duration:** ~15-30 minutes
-- **Purpose:** Keep data fresh with daily updates
+- **Purpose:** Keep data fresh with daily updates to CRA forms and publications
 
-### Weekly Deep Crawl
-- **Schedule:** Every Sunday at 3:00 AM UTC (Saturday 10:00 PM EST)
-- **Configuration:** 500 requests max, depth 3, 2 concurrent workers
-- **Duration:** ~45-90 minutes
-- **Purpose:** Comprehensive deep crawl to discover new content
+### Monthly Deep Crawls (1st of each month, 2:00 AM UTC)
+- **ITA Scraper** — Income Tax Act and regulations (2000 requests, depth 5)
+- **CRA Scraper** — CRA forms, guides, and publications (15000 requests, depth 5)
+- **DoF Scraper** — Department of Finance budgets and draft legislation (15000 requests, depth 5)
 
 ### Manual Triggers
-Both workflows can be triggered manually from the GitHub Actions tab.
+All workflows can be triggered manually from the GitHub Actions tab.
 
 ### Setup Instructions
-See [docs/GITHUB_ACTIONS_SETUP.md](docs/GITHUB_ACTIONS_SETUP.md) for detailed setup instructions including:
-- Getting Qdrant Cloud credentials
-- Configuring GitHub Secrets
-- Monitoring workflow runs
-- Downloading artifacts
-- Troubleshooting common issues
+Add the following secrets to your GitHub repository (Settings → Secrets and variables → Actions):
+- `QDRANT_URL` — Qdrant Cloud cluster URL
+- `QDRANT_API_KEY` — Qdrant Cloud API key
+- `OPENAI_API_KEY` — OpenAI API key for embeddings
 
 ### View Workflow Status
-Visit the [Actions tab](../../actions) to see workflow runs, logs, and download artifacts.
+Visit the [Actions tab](https://github.com/nathanfarq/tax-scrape-crawleefork/actions) to see workflow runs, logs, and download artifacts.
 
 ## Links
 

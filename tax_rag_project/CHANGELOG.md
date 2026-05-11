@@ -24,5 +24,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Base directory structure for crawlers, processors, and config
 - Development notes for staged implementation approach
 
-[Unreleased]: https://github.com/yourusername/crawlee-python-taxrag/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/yourusername/crawlee-python-taxrag/releases/tag/v0.1.0
+[Unreleased]: https://github.com/yourusername/tax-scrape-crawleefork/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/yourusername/tax-scrape-crawleefork/releases/tag/v0.1.0

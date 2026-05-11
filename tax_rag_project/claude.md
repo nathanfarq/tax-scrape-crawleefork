@@ -329,7 +329,7 @@ curl https://your-cluster.cloud.qdrant.io/collections \
 **Installation from root**:
 ```bash
 # Always run from repository root
-cd crawlee-python-taxrag
+cd tax-scrape-crawleefork
 pip install -e ".[tax-rag]"          # Production
 pip install -e ".[tax-rag-dev]"      # Development tools
 ```

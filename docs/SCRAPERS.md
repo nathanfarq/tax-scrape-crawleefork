@@ -70,25 +70,21 @@ python -m tax_rag_scraper.active-crawlers.ita_scraper
 **Workflow:** [.github/workflows/cra-scraper.yml](../.github/workflows/cra-scraper.yml)
 **Schedule:** 1st of every month at 2 AM UTC
 **Purpose:** Comprehensive crawl of CRA forms, guides, and publications
-**Status:** ⚠️ Configuration Pending
+**Status:** ✅ Configured
 
 **Configuration:**
-- Max Requests: 1000
-- Max Depth: 3
-- Concurrency: 3
+- Max Requests: 15000
+- Max Depth: 5
+- Concurrency: 2
 
 **Start URLs:**
-- ⚠️ TODO: Add CRA start URLs for forms, guides, and publications
-
-**Excluded Patterns:**
-- ⚠️ TODO: Add patterns to exclude (PDFs, XML, archived content, etc.)
+- https://www.canada.ca/en/revenue-agency/services/forms-publications.html
+- https://www.canada.ca/en/revenue-agency/services/tax/technical-information.html
 
 **Run Locally:**
 ```bash
-python -m tax_rag_scraper.active-crawlers.cra_scraper
+python tax_rag_project/src/tax_rag_scraper/active-crawlers/cra_scraper.py
 ```
-
-**Note:** This scraper requires configuration before use. Update the `START_URLS`, `ALLOWED_DOMAINS`, and `EXCLUDED_PATTERNS` in the scraper file.
 
 ---
 
@@ -97,25 +93,21 @@ python -m tax_rag_scraper.active-crawlers.cra_scraper
 **Workflow:** [.github/workflows/dof-scraper.yml](../.github/workflows/dof-scraper.yml)
 **Schedule:** 1st of every month at 2 AM UTC
 **Purpose:** Crawl Department of Finance budgets and draft legislation
-**Status:** ⚠️ Configuration Pending
+**Status:** ✅ Configured
 
 **Configuration:**
-- Max Requests: 1000
-- Max Depth: 3
-- Concurrency: 3
+- Max Requests: 15000
+- Max Depth: 5
+- Concurrency: 2
 
 **Start URLs:**
-- ⚠️ TODO: Add Department of Finance start URLs for budgets and draft legislation
-
-**Excluded Patterns:**
-- ⚠️ TODO: Add patterns to exclude (PDFs, XML, archived content, etc.)
+- https://www.canada.ca/en/department-finance/programs/tax-policy.html
+- https://www.canada.ca/en/department-finance/corporate/laws-regulations.html
 
 **Run Locally:**
 ```bash
-python -m tax_rag_scraper.active-crawlers.dof_scraper
+python tax_rag_project/src/tax_rag_scraper/active-crawlers/dof_scraper.py
 ```
-
-**Note:** This scraper requires configuration before use. Update the `START_URLS`, `ALLOWED_DOMAINS`, and `EXCLUDED_PATTERNS` in the scraper file.
 
 ---
 
@@ -139,14 +131,14 @@ python -m tax_rag_scraper.active-crawlers.dof_scraper
 Each scraper can be run as a standalone Python module:
 
 ```bash
-# Monthly ITA scraper (configured)
-python -m tax_rag_scraper.active-crawlers.ita_scraper
+# Monthly ITA scraper
+python tax_rag_project/src/tax_rag_scraper/active-crawlers/ita_scraper.py
 
-# Monthly CRA scraper (needs configuration)
-python -m tax_rag_scraper.active-crawlers.cra_scraper
+# Monthly CRA scraper
+python tax_rag_project/src/tax_rag_scraper/active-crawlers/cra_scraper.py
 
-# Monthly DoF scraper (needs configuration)
-python -m tax_rag_scraper.active-crawlers.dof_scraper
+# Monthly DoF scraper
+python tax_rag_project/src/tax_rag_scraper/active-crawlers/dof_scraper.py
 
 # Base scraper (from main.py)
 python tax_rag_project/src/tax_rag_scraper/main.py
@@ -341,4 +333,4 @@ Each workflow uploads two artifacts:
 
 ---
 
-**Last Updated:** 2025-12-29
+**Last Updated:** 2026-05-11
