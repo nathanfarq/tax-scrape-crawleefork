@@ -69,19 +69,19 @@ jobs:
           python tax_rag_project/src/tax_rag_scraper/main.py
 
       - name: Upload metrics artifact
-        if: always()
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: base-scrape-metrics-${{ github.run_number }}
           path: tax_rag_project/storage/datasets/*/metrics.jsonl
-          retention-days: 30
+          retention-days: 7
           if-no-files-found: warn
 
       - name: Upload crawl results
-        if: always()
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: base-scrape-results-${{ github.run_number }}
           path: tax_rag_project/storage/datasets/
-          retention-days: 30
+          retention-days: 7
           if-no-files-found: warn
