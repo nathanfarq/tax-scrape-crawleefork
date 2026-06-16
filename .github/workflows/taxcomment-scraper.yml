@@ -73,19 +73,19 @@ jobs:
           python -m tax_rag_scraper.active-crawlers.taxcomment_scraper
 
       - name: Upload metrics artifact
-        if: always()
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: taxcomment-scrape-metrics-${{ github.run_number }}
           path: tax_rag_project/storage/datasets/*/metrics.jsonl
-          retention-days: 90
+          retention-days: 7
           if-no-files-found: warn
 
       - name: Upload crawl results
-        if: always()
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: taxcomment-scrape-results-${{ github.run_number }}
           path: tax_rag_project/storage/datasets/
-          retention-days: 90
+          retention-days: 7
           if-no-files-found: warn
